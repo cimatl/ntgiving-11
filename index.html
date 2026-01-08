@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 11: 신약 헌금 | NT Giving Interactive App</title>
+    <style>
+        :root {
+            --primary: #2c5282;
+            --secondary: #2d3748;
+            --accent: #38a169;
+            --warning: #d69e2e;
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #2d3748;
+            --text-light: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .lang-toggle {
+            margin: 20px 30px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .lang-btn {
+            padding: 10px 24px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.8rem;
+        }
+
+        .objectives {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .objectives li {
+            margin: 10px 0;
+            padding-left: 10px;
+        }
+
+        .text-box {
+            background: #f8f9fa;
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .context-card {
+            background: linear-gradient(135deg, #fef5e7 0%, #fadbd8 100%);
+            border: 2px solid var(--warning);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .context-card h4 {
+            color: var(--warning);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .question-group {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .question-label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .question-text {
+            color: var(--text);
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .grid-cell {
+            background: #f8f9fa;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .grid-cell h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .grid-cell textarea {
+            min-height: 80px;
+        }
+
+        .verse-highlight {
+            background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .verse-highlight strong {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .application-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border: 2px solid #fc8181;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .application-box h4 {
+            color: #c53030;
+            margin-bottom: 15px;
+        }
+
+        .exit-ticket {
+            background: linear-gradient(135deg, #e6fffa 0%, #81e6d9 100%);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .save-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #2f855a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--accent);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2x2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+        }
+
+        .ko { display: none; }
+        .en { display: none; }
+        body.lang-ko .ko { display: block; }
+        body.lang-ko .en { display: none; }
+        body.lang-en .en { display: block; }
+        body.lang-en .ko { display: none; }
+    </style>
+</head>
+<body class="lang-ko">
+    <div class="container">
+        <div class="header">
+            <h1 class="ko">Lesson 11 – 신약 헌금: 은혜와 공평, 그리고 비움(N-1)</h1>
+            <h1 class="en">Lesson 11 – NT Giving: Grace, Equality, and Kenosis (N-1)</h1>
+            <p class="subtitle ko">2고린도 8:1–15 | 은혜(χάρις), 나눔(κοινωνία), 공평(ἰσότης)</p>
+            <p class="subtitle en">2 Corinthians 8:1–15 | Grace (χάρις), Fellowship (κοινωνία), Equality (ἰσότης)</p>
+        </div>
+
+        <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLanguage('ko')">한국어</button>
+            <button class="lang-btn" onclick="setLanguage('en')">English</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="content">
+            <!-- Objectives -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="icon">🎯</span>
+                    <span class="ko">오늘의 목표</span>
+                    <span class="en">Learning Objectives</span>
+                </h2>
+                <div class="objectives">
+                    <ol class="ko">
+                        <li>2고린도 8:1–15에서 마게도냐 교회, 그리스도의 가난, <strong>공평(균등)</strong>의 핵심 흐름을 설명할 수 있다.</li>
+                        <li>"헌금/연보"를 단순한 의무나 종교세가 아니라, 은혜에 대한 응답이자 한 몸의 공평을 위한 참여로 이해할 수 있다.</li>
+                        <li>나와 우리 공동체의 돈/헌금 패턴을 2×2 emic/etic 그리드로 분석해 보고, <strong>N-1(자기 비움)</strong>의 가능성을 한 가지 이상 발견할 수 있다.</li>
+                    </ol>
+                    <ol class="en">
+                        <li>Explain the core flow of the Macedonian church, Christ's poverty, and <strong>equality</strong> in 2 Corinthians 8:1–15.</li>
+                        <li>Understand "giving/offering" not as mere duty or religious tax, but as response to grace and participation in the equality of one body.</li>
+                        <li>Analyze my and our community's money/giving patterns through the 2×2 emic/etic grid and discover at least one possibility for <strong>N-1 (kenosis/self-emptying)</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('pre-exegesis')">
+                    <span class="ko">사전 문맥</span>
+                    <span class="en">Pre-Exegesis</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('text1')">
+                    <span class="ko">본문 1: 마게도냐</span>
+                    <span class="en">Text 1: Macedonia</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('text2')">
+                    <span class="ko">본문 2: 그리스도의 가난</span>
+                    <span class="en">Text 2: Christ's Poverty</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('hermeneutics')">
+                    <span class="ko">해석학 질문</span>
+                    <span class="en">Hermeneutics</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('application')">
+                    <span class="ko">적용</span>
+                    <span class="en">Application</span>
+                </button>
+            </div>
+
+            <!-- Pre-Exegesis Context -->
+            <div id="tab-pre-exegesis" class="tab-content active">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="icon">📚</span>
+                        <span class="ko">사전 문맥 이해</span>
+                        <span class="en">Pre-Exegetical Context</span>
+                    </h2>
+
+                    <div class="context-card">
+                        <h4 class="ko">🏛️ 역사적 문맥 (Historical Context)</h4>
+                        <h4 class="en">🏛️ Historical Context</h4>
+                        <p class="ko">
+                            <strong>시기:</strong> 주후 55-56년경, 바울의 3차 선교여행 중<br>
+                            <strong>장소:</strong> 바울이 마게도냐에서 고린도 교회에 편지를 씀<br>
+                            <strong>배경:</strong> 예루살렘 교회의 극심한 가난과 기근 (행 11:27-30 참조). 바울은 이방인 교회들로부터 예루살렘 성도들을 위한 구제 헌금을 모으는 중이었다. 이는 단순한 자선이 아니라 유대인-이방인 교회의 연합을 보여주는 신학적 행위였다.<br>
+                            <strong>마게도냐 교회:</strong> 빌립보, 데살로니가, 베뢰아 등의 교회. 이들은 극심한 박해와 가난 속에서도 넉넉히 연보했다 (빌 4:15-16 참조).
+                        </p>
+                        <p class="en">
+                            <strong>Time:</strong> Around AD 55-56, during Paul's third missionary journey<br>
+                            <strong>Place:</strong> Paul writing from Macedonia to the Corinthian church<br>
+                            <strong>Background:</strong> Severe poverty and famine in the Jerusalem church (cf. Acts 11:27-30). Paul was collecting relief offerings from Gentile churches for the Jerusalem believers. This was not mere charity but a theological act demonstrating Jewish-Gentile church unity.<br>
+                            <strong>Macedonian Churches:</strong> Churches in Philippi, Thessalonica, Berea, etc. Despite severe persecution and poverty, they gave generously (cf. Phil 4:15-16).
+                        </p>
+                    </div>
+
+                    <div class="context-card">
+                        <h4 class="ko">📖 문학적 문맥 (Literary Context)</h4>
+                        <h4 class="en">📖 Literary Context</h4>
+                        <p class="ko">
+                            <strong>2고린도서 전체 구조:</strong><br>
+                            • 1-7장: 바울의 사도직 변호와 화해<br>
+                            • 8-9장: 예루살렘 성도를 위한 연보 권면 (우리 본문)<br>
+                            • 10-13장: 거짓 사도들에 대한 대응<br><br>
+                            <strong>8장의 수사학적 전략:</strong> 바울은 명령이 아닌 권면의 방식을 사용한다. 그는 마게도냐 교회의 모범(1-5절), 그리스도의 은혜(9절), 공평의 원리(13-15절)를 제시하며 고린도 교회를 동기부여한다.<br>
+                            <strong>핵심 단어:</strong> χάρις (은혜, 8:1, 9), κοινωνία (나눔/교제, 8:4), ἰσότης (공평/균등, 8:13-14)
+                        </p>
+                        <p class="en">
+                            <strong>Structure of 2 Corinthians:</strong><br>
+                            • Chapters 1-7: Paul's apostolic defense and reconciliation<br>
+                            • Chapters 8-9: Exhortation for the collection for Jerusalem saints (our text)<br>
+                            • Chapters 10-13: Response to false apostles<br><br>
+                            <strong>Rhetorical Strategy of Chapter 8:</strong> Paul uses persuasion, not command. He motivates the Corinthians through the example of the Macedonian churches (vv.1-5), the grace of Christ (v.9), and the principle of equality (vv.13-15).<br>
+                            <strong>Key Terms:</strong> χάρις (grace, 8:1, 9), κοινωνία (fellowship/sharing, 8:4), ἰσότης (equality/fairness, 8:13-14)
+                        </p>
+                    </div>
+
+                    <div class="context-card">
+                        <h4 class="ko">🌍 문화적 문맥 (Cultural Context)</h4>
+                        <h4 class="en">🌍 Cultural Context</h4>
+                        <p class="ko">
+                            <strong>로마 후원 시스템 (Patronage):</strong> 1세기 지중해 세계는 후원자-피후원자 관계로 작동했다. 부유한 사람들이 가난한 사람들을 도우면서 명예와 영향력을 얻었다. 그러나 바울은 이를 전복시킨다—그리스도께서 먼저 우리를 위해 가난하게 되셨고(8:9), 우리의 나눔은 은혜에 대한 응답이지 명예를 얻기 위한 것이 아니다.<br><br>
+                            <strong>유대적 배경—만나 이야기 (출 16:18):</strong> 바울은 8:15에서 출애굽기의 만나 분배를 인용한다. 광야에서 하나님은 많이 거둔 자도 남지 않고 적게 거둔 자도 부족하지 않도록 하셨다. 이는 하나님 나라의 경제 원리—공평과 충분함—을 보여준다.<br><br>
+                            <strong>초대 교회의 경제적 나눔:</strong> 행 2:44-45, 4:32-37에 나타난 예루살렘 교회의 자발적 나눔 전통. 바울의 연보 요청은 이러한 초기 공동체 정신을 이방인 교회로 확장하는 것이다.
+                        </p>
+                        <p class="en">
+                            <strong>Roman Patronage System:</strong> The 1st-century Mediterranean world operated on patron-client relationships. Wealthy people gained honor and influence by helping the poor. But Paul subverts this—Christ first became poor for us (8:9), and our sharing is a response to grace, not for gaining honor.<br><br>
+                            <strong>Jewish Background—Manna Story (Exod 16:18):</strong> Paul quotes the Exodus manna distribution in 8:15. In the wilderness, God ensured that those who gathered much had no excess, and those who gathered little had no lack. This shows the Kingdom economic principle—equality and sufficiency.<br><br>
+                            <strong>Early Church Economic Sharing:</strong> The tradition of voluntary sharing in the Jerusalem church (Acts 2:44-45, 4:32-37). Paul's collection request extends this early communal spirit to Gentile churches.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text 1: Macedonia -->
+            <div id="tab-text1" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="icon">📜</span>
+                        <span class="ko">본문 1: 마게도냐 교회의 역설 (8:1-5)</span>
+                        <span class="en">Text 1: The Paradox of the Macedonian Churches (8:1-5)</span>
+                    </h2>
+
+                    <div class="text-box">
+                        <p class="ko">
+                            <strong>2고린도 8:1-5</strong><br>
+                            ¹형제들아 하나님께서 마게도냐 교회들에게 주신 은혜를 우리가 너희에게 알리노니 ²환난의 많은 시련 가운데서 그들의 넘치는 기쁨과 극심한 가난이 그들의 풍성한 연보를 넘치도록 하게 하였느니라 ³내가 증언하노니 그들이 힘대로 할 뿐 아니라 힘에 지나도록 자원하여 ⁴이 은혜와 성도 섬기는 일에 참여함에 대하여 우리에게 간절히 구하니 ⁵우리가 바라던 것뿐 아니라 그들이 먼저 자신들을 주께 드리고 또 하나님의 뜻을 따라 우리에게 주었도다
+                        </p>
+                        <p class="en">
+                            <strong>2 Corinthians 8:1-5</strong><br>
+                            ¹We want you to know, brothers and sisters, about the grace of God that has been granted to the churches of Macedonia; ²for during a severe ordeal of affliction, their abundant joy and their extreme poverty have overflowed in a wealth of generosity on their part. ³For, as I can testify, they voluntarily gave according to their means, and even beyond their means, ⁴begging us earnestly for the privilege of sharing in this ministry to the saints— ⁵and this, not merely as we expected; they gave themselves first to the Lord and, by the will of God, to us.
+                        </p>
+                    </div>
+
+                    <!-- Exegetical Questions -->
+                    <h3 class="ko" style="margin-top: 30px; color: var(--primary);">주해 질문 (Exegesis)</h3>
+                    <h3 class="en" style="margin-top: 30px; color: var(--primary);">Exegetical Questions</h3>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 E1. 역설적 상황</div>
+                        <div class="question-label en">Question E1. The Paradoxical Situation</div>
+                        <div class="question-text ko">
+                            8:2에서 바울은 마게도냐 교회를 아주 역설적으로 묘사합니다. 본문의 표현을 사용해서 정리해 보세요:<br>
+                            • 그들의 상황: "환난의 많은 시련" + "극심한 가난"<br>
+                            • 그들의 반응: "넘치는 기쁨" + "풍성한 연보"<br><br>
+                            이 역설을 어떻게 설명할 수 있을까요?
+                        </div>
+                        <div class="question-text en">
+                            In 8:2, Paul describes the Macedonian churches paradoxically. Using the text's expressions:<br>
+                            • Their situation: "severe ordeal of affliction" + "extreme poverty"<br>
+                            • Their response: "abundant joy" + "wealth of generosity"<br><br>
+                            How can you explain this paradox?
+                        </div>
+                        <textarea id="text1-e1" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 E2. "힘에 지나도록" (8:3)</div>
+                        <div class="question-label en">Question E2. "Beyond Their Means" (8:3)</div>
+                        <div class="question-text ko">
+                            8:3에서 바울은 마게도냐 교회가 "힘대로 할 뿐 아니라 힘에 지나도록 자원하여" 드렸다고 말합니다. 이는 경제적으로 비합리적인 행동처럼 보입니다. 그런데도 왜 바울은 이것을 긍정적 모범으로 제시할까요? 그들의 동기는 무엇이었을까요?
+                        </div>
+                        <div class="question-text en">
+                            In 8:3, Paul says the Macedonians gave "voluntarily...according to their means, and even beyond their means." This seems economically irrational. Yet why does Paul present this as a positive example? What was their motivation?
+                        </div>
+                        <textarea id="text1-e2" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 E3. "먼저 자신을 주께 드리고" (8:5)</div>
+                        <div class="question-label en">Question E3. "They Gave Themselves First to the Lord" (8:5)</div>
+                        <div class="question-text ko">
+                            8:5은 마게도냐 성도들이 "먼저 자기 자신을 주께 드리고, 또 하나님의 뜻을 따라 우리에게 주었다"고 말합니다.<br><br>
+                            • "먼저 자신을 주께 드린다"는 것은 무엇을 의미합니까?<br>
+                            • 그 다음에 "우리에게 주었다"(=연보)는 것은 어떤 순서를 보여줍니까?<br>
+                            • 이것이 헌금/연보의 성격을 어떻게 정의합니까?
+                        </div>
+                        <div class="question-text en">
+                            Verse 8:5 says they "gave themselves first to the Lord and, by the will of God, to us."<br><br>
+                            • What does "gave themselves first to the Lord" mean?<br>
+                            • What sequence does "and...to us" (=the offering) show?<br>
+                            • How does this define the nature of giving/offering?
+                        </div>
+                        <textarea id="text1-e3" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text 2: Christ's Poverty -->
+            <div id="tab-text2" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="icon">✝️</span>
+                        <span class="ko">본문 2: 그리스도의 가난과 우리의 부요 (8:9)</span>
+                        <span class="en">Text 2: Christ's Poverty and Our Wealth (8:9)</span>
+                    </h2>
+
+                    <div class="verse-highlight">
+                        <p class="ko">
+                            <strong>2고린도 8:9</strong><br>
+                            "우리 주 예수 그리스도의 은혜를 너희가 알거니와 부요하신 이로서 너희를 위하여 가난하게 되심은 그의 가난함으로 말미암아 너희를 부요하게 하려 하심이라"
+                        </p>
+                        <p class="en">
+                            <strong>2 Corinthians 8:9</strong><br>
+                            "For you know the generous act of our Lord Jesus Christ, that though he was rich, yet for your sakes he became poor, so that by his poverty you might become rich."
+                        </p>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 E4. 그리스도의 운동 (Movement)</div>
+                        <div class="question-label en">Question E4. Christ's Movement</div>
+                        <div class="question-text ko">
+                            8:9을 다시 읽고 중요한 표현에 밑줄을 그어보세요:<br>
+                            • "부요하신 이" / "너희를 위하여" / "가난하게 되심"<br>
+                            • "그의 가난함으로 말미암아" / "너희를 부요하게 하려 하심"<br><br>
+                            그리스도의 공간적 운동을 그려보세요:<br>
+                            - 출발점: 어디서 (부요)?<br>
+                            - 이동: 어디로 (가난)?<br>
+                            - 목적: 누구를 위해?<br>
+                            - 결과: 무엇이 되었는가?
+                        </div>
+                        <div class="question-text en">
+                            Re-read 8:9 and underline key phrases:<br>
+                            • "though he was rich" / "for your sakes" / "he became poor"<br>
+                            • "by his poverty" / "you might become rich"<br><br>
+                            Map Christ's spatial movement:<br>
+                            - Starting point: Where from (rich)?<br>
+                            - Movement: Where to (poor)?<br>
+                            - Purpose: For whom?<br>
+                            - Result: What became?
+                        </div>
+                        <textarea id="text2-e4" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 E5. "은혜"(χάρις)의 의미</div>
+                        <div class="question-label en">Question E5. The Meaning of "Grace" (χάρις)</div>
+                        <div class="question-text ko">
+                            바울은 8:9을 "우리 주 예수 그리스도의 은혜(χάρις)를 너희가 알거니와"로 시작합니다. 8:1에서도 마게도냐 교회의 헌금을 "은혜"라고 불렀습니다.<br><br>
+                            • 8:9의 문맥에서, "은혜"는 단순히 선물이 아니라 어떤 운동/행위를 가리킵니까?<br>
+                            • 그리스도의 은혜(8:9)와 마게도냐의 은혜(8:1), 그리고 우리의 헌금/나눔 사이에는 어떤 연결이 있습니까?
+                        </div>
+                        <div class="question-text en">
+                            Paul begins 8:9 with "you know the generous act [χάρις] of our Lord Jesus Christ." In 8:1, he also called the Macedonian giving "grace."<br><br>
+                            • In the context of 8:9, "grace" refers not merely to a gift but to what kind of movement/action?<br>
+                            • What is the connection between Christ's grace (8:9), Macedonia's grace (8:1), and our giving/sharing?
+                        </div>
+                        <textarea id="text2-e5" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 E6. 신학적 패턴: N → N-1</div>
+                        <div class="question-label en">Question E6. Theological Pattern: N → N-1</div>
+                        <div class="question-text ko">
+                            8:9는 "부요 → 가난 → 부요"라는 패턴을 보여줍니다. 이를 N-1 공식으로 표현하면:<br>
+                            • 그리스도: N(부요) → N-1(가난) [자기 비움, 케노시스]<br>
+                            • 우리: N-1(가난) → N(부요) [그리스도의 가난으로 인해]<br><br>
+                            이 패턴이 우리의 헌금/나눔 행위에 어떻게 적용됩니까? 우리는 누구를 위해 N → N-1의 운동을 해야 합니까?
+                        </div>
+                        <div class="question-text en">
+                            Verse 8:9 shows the pattern "rich → poor → rich." Expressed in N-1 formula:<br>
+                            • Christ: N(rich) → N-1(poor) [self-emptying, kenosis]<br>
+                            • Us: N-1(poor) → N(rich) [because of Christ's poverty]<br><br>
+                            How does this pattern apply to our giving/sharing? For whom should we make the movement from N → N-1?
+                        </div>
+                        <textarea id="text2-e6" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hermeneutics -->
+            <div id="tab-hermeneutics" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="icon">🔍</span>
+                        <span class="ko">해석학 질문: 오늘 우리에게</span>
+                        <span class="en">Hermeneutical Questions: For Us Today</span>
+                    </h2>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 H1. "여유가 생기면" 논리 vs 마게도냐 모델</div>
+                        <div class="question-label en">Question H1. "When I Have More" Logic vs. Macedonian Model</div>
+                        <div class="question-text ko">
+                            우리는 보통 "나중에 여유가 생기면 헌금/나눔을 더 하겠다"고 말합니다. 그러나 마게도냐 교회는 "극심한 가난" 속에서도 "풍성한 연보"를 했습니다.<br><br>
+                            • 이 차이는 무엇을 보여줍니까?<br>
+                            • "여유가 생기면" 논리의 문제는 무엇입니까?<br>
+                            • 오늘 나의 생각/태도와 비교해서 느끼는 점을 솔직하게 써보세요.
+                        </div>
+                        <div class="question-text en">
+                            We often say, "I'll give more when I have more to spare." But the Macedonian churches gave "a wealth of generosity" out of "extreme poverty."<br><br>
+                            • What does this difference reveal?<br>
+                            • What's the problem with the "when I have more" logic?<br>
+                            • Honestly compare this with your current thinking/attitude.
+                        </div>
+                        <textarea id="herm-h1" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 H2. 공평(ἰσότης)과 만나 이야기 (8:13-15)</div>
+                        <div class="question-label en">Question H2. Equality (ἰσότης) and the Manna Story (8:13-15)</div>
+                        <div class="question-text ko">
+                            8:13-15에서 바울은 "너희는 곤고하게, 다른 사람은 평안하게 하려는 것이 아니라 균등(ἰσότης)을 이루려 한다"고 말하면서 출애굽기 16:18(만나 이야기)을 인용합니다.<br><br>
+                            우리 공동체(교회/학교/가정)를 생각할 때:<br>
+                            • "많이 거둔 자"에 해당하는 사람/집단은?<br>
+                            • "적게 거둔 자(부족한 자)"에 해당하는 사람/집단은?<br>
+                            • 어떤 구조적 변화가 "공평"을 만들 수 있을까요?
+                        </div>
+                        <div class="question-text en">
+                            In 8:13-15, Paul says he doesn't want some to have relief while you are hard pressed, but that there might be equality (ἰσότης), quoting Exodus 16:18 (manna story).<br><br>
+                            Thinking about our community (church/school/home):<br>
+                            • Who are those "who gathered much"?<br>
+                            • Who are those "who gathered little" (in need)?<br>
+                            • What structural changes could create "equality"?
+                        </div>
+                        <textarea id="herm-h2" placeholder="여기에 답을 적어주세요 / Write your answer here..."></textarea>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">질문 H3. 2×2 Emic/Etic 분석—우리 공동체의 헌금 문화</div>
+                        <div class="question-label en">Question H3. 2×2 Emic/Etic Analysis—Our Community's Giving Culture</div>
+                        <div class="question-text ko">
+                            아래 2×2 표를 채워보세요. (우리 학교/교회 중 한 곳을 정해서)
+                        </div>
+                        <div class="question-text en">
+                            Fill in the 2×2 grid below. (Choose one context: our school/church)
+                        </div>
+                        
+                        <div class="grid-2x2">
+                            <div class="grid-cell">
+                                <h4 class="ko">① Emic-Person: 내부자가 느끼는 나/우리의 돈·헌금 태도</h4>
+                                <h4 class="en">① Emic-Person: How we (insiders) feel about our money/giving attitude</h4>
+                                <textarea id="emic-person" placeholder="예: 헌금은 의무보다는 감사의 표현이라고 배웠지만, 실제로는 부담스럽다..."></textarea>
+                            </div>
+                            <div class="grid-cell">
+                                <h4 class="ko">② Emic-Space: 내부자가 느끼는 우리 공동체의 분위기·문화</h4>
+                                <h4 class="en">② Emic-Space: How we (insiders) experience our community's atmosphere/culture</h4>
+                                <textarea id="emic-space" placeholder="예: 헌금에 대해 공개적으로 이야기하는 것이 금기시된다. 누가 얼마 드리는지 모른다..."></textarea>
+                            </div>
+                            <div class="grid-cell">
+                                <h4 class="ko">③ Etic-Person: 밖에서 볼 때 보이는 나/우리의 모습</h4>
+                                <h4 class="en">③ Etic-Person: How we appear to outsiders</h4>
+                                <textarea id="etic-person" placeholder="예: 외부인이 보기에 우리는 경제적으로 여유 있는 집단처럼 보일 것이다..."></textarea>
+                            </div>
+                            <div class="grid-cell">
+                                <h4 class="ko">④ Etic-Space: 밖에서 볼 때 보이는 구조/제도/예산 흐름</h4>
+                                <h4 class="en">④ Etic-Space: The structure/system/budget flow visible from outside</h4>
+                                <textarea id="etic-space" placeholder="예: 예산의 대부분이 건물 유지와 직원 급여에 쓰이고, 구제/선교는 5% 미만..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application -->
+            <div id="tab-application" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="icon">🌱</span>
+                        <span class="ko">적용: N-1 (케노시스) 연습</span>
+                        <span class="en">Application: N-1 (Kenosis) Practice</span>
+                    </h2>
+
+                    <div class="application-box">
+                        <h4 class="ko">N-1 정의</h4>
+                        <h4 class="en">N-1 Definition</h4>
+                        <p class="ko">
+                            "나의 소비/편안함/특권에서 하나를 덜어,<br>
+                            한 사람을 더 살리고, 한 공동체를 더 건강하게 하는 비움"
+                        </p>
+                        <p class="en">
+                            "Subtracting one from my consumption/comfort/privilege<br>
+                            to give life to one more person and health to one more community"
+                        </p>
+                    </div>
+
+                    <div class="question-group">
+                        <div class="question-label ko">나의 N-1 실천 계획</div>
+                        <div class="question-label en">My N-1 Action Plan</div>
+                        <div class="question-text ko">
+                            2고린도 8장의 관점에서 나의 N-1을 한 문장으로 써보세요:<br><br>
+                            "나는 앞으로 4주 동안 <strong>___________________</strong>을/를 줄이고,<br>
+                            그만큼을 <strong>___________________</strong>에게/곳으로 흘려보내겠다.<br>
+                            이것은 그리스도의 가난을 통해 우리가 부요하게 된 은혜(8:9)를<br>
+                            나의 작은 경제 생활 속에 새기려는 연습이다."
+                        </div>
+                        <div class="question-text en">
+                            Write your N-1 in one sentence from the perspective of 2 Corinthians 8:<br><br>
+                            "For the next 4 weeks, I will reduce <strong>___________________</strong><br>
+                            and redirect that amount toward <strong>___________________</strong>.<br>
+                            This is a practice of inscribing the grace (8:9) by which we became rich<br>
+                            through Christ's poverty into my small economic life."
+                        </div>
+                        <textarea id="n1-plan" placeholder="예: 주 1회 카페 음료를 줄이고, 그 금액을 외국인 유학생 장학기금에..."></textarea>
+                    </div>
+
+                    <div class="exit-ticket">
+                        <h3 class="ko" style="margin-bottom: 20px;">📝 Exit Ticket (제출용)</h3>
+                        <h3 class="en" style="margin-bottom: 20px;">📝 Exit Ticket (Submission)</h3>
+                        
+                        <div class="question-group">
+                            <div class="question-label ko">1. 오늘 수업을 통해 깨달은 점</div>
+                            <div class="question-label en">1. What I Learned Today</div>
+                            <div class="question-text ko">
+                                "오늘 수업을 통해, 신약 헌금은 단지 <strong>___________</strong> 이/가 아니라<br>
+                                <strong>_____________________________</strong> 라는 생각이 들었다."
+                            </div>
+                            <div class="question-text en">
+                                "Through today's lesson, I realized that NT giving is not merely <strong>___________</strong><br>
+                                but rather <strong>_____________________________</strong>."
+                            </div>
+                            <textarea id="exit1" placeholder="예: 의무가 아니라 / 은혜에 대한 응답이고 공평을 위한 참여..."></textarea>
+                        </div>
+
+                        <div class="question-group">
+                            <div class="question-label ko">2. 가장 도전이 되는 구절/단어</div>
+                            <div class="question-label en">2. Most Challenging Verse/Word</div>
+                            <div class="question-text ko">
+                                "나에게 가장 도전이 되는 구절/단어는<br>
+                                2고린도 8장 <strong>___</strong>절의 '<strong>________________</strong>' 이다."
+                            </div>
+                            <div class="question-text en">
+                                "The most challenging verse/word for me is<br>
+                                '<strong>________________</strong>' in 2 Corinthians 8:<strong>___</strong>."
+                            </div>
+                            <textarea id="exit2" placeholder="예: 9절의 '가난하게 되심' / 5절의 '먼저 자신을 주께 드리고'..."></textarea>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="save-btn" onclick="saveAllResponses()">
+                            <span class="ko">💾 모든 답변 저장하기</span>
+                            <span class="en">💾 Save All Responses</span>
+                        </button>
+                        <button class="save-btn" onclick="downloadResponses()" style="background: var(--primary);">
+                            <span class="ko">📥 답변 다운로드 (TXT)</span>
+                            <span class="en">📥 Download Responses (TXT)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language Toggle
+        function setLanguage(lang) {
+            document.body.className = 'lang-' + lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // Load saved language preference
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred-language') || 'ko';
+            setLanguage(savedLang);
+            loadSavedResponses();
+            updateProgress();
+        });
+
+        // Tab Navigation
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Auto-save responses
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(textarea => {
+            textarea.addEventListener('input', () => {
+                localStorage.setItem(textarea.id, textarea.value);
+                updateProgress();
+            });
+        });
+
+        // Load saved responses
+        function loadSavedResponses() {
+            textareas.forEach(textarea => {
+                const saved = localStorage.getItem(textarea.id);
+                if (saved) {
+                    textarea.value = saved;
+                }
+            });
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            let filled = 0;
+            let total = 0;
+            textareas.forEach(textarea => {
+                if (textarea.id !== 'exit1' && textarea.id !== 'exit2') { // Don't count exit tickets
+                    total++;
+                    if (textarea.value.trim().length > 20) {
+                        filled++;
+                    }
+                }
+            });
+            const percentage = total > 0 ? (filled / total) * 100 : 0;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        // Save all responses
+        function saveAllResponses() {
+            const lang = document.body.classList.contains('lang-ko') ? 'ko' : 'en';
+            const message = lang === 'ko' 
+                ? '✅ 모든 답변이 저장되었습니다!' 
+                : '✅ All responses have been saved!';
+            alert(message);
+            updateProgress();
+        }
+
+        // Download responses
+        function downloadResponses() {
+            const lang = document.body.classList.contains('lang-ko') ? 'ko' : 'en';
+            let content = lang === 'ko' 
+                ? 'Lesson 11 – 신약 헌금: 나의 답변\n' 
+                : 'Lesson 11 – NT Giving: My Responses\n';
+            content += '='.repeat(60) + '\n\n';
+
+            const questions = {
+                'text1-e1': lang === 'ko' ? 'E1. 마게도냐 교회의 역설' : 'E1. Macedonian Paradox',
+                'text1-e2': lang === 'ko' ? 'E2. "힘에 지나도록"' : 'E2. "Beyond Their Means"',
+                'text1-e3': lang === 'ko' ? 'E3. "먼저 자신을 주께 드리고"' : 'E3. "Gave Themselves First to the Lord"',
+                'text2-e4': lang === 'ko' ? 'E4. 그리스도의 운동' : 'E4. Christ\'s Movement',
+                'text2-e5': lang === 'ko' ? 'E5. "은혜"의 의미' : 'E5. Meaning of "Grace"',
+                'text2-e6': lang === 'ko' ? 'E6. 신학적 패턴 N→N-1' : 'E6. Theological Pattern N→N-1',
+                'herm-h1': lang === 'ko' ? 'H1. "여유가 생기면" vs 마게도냐' : 'H1. "When I Have More" vs Macedonia',
+                'herm-h2': lang === 'ko' ? 'H2. 공평과 만나 이야기' : 'H2. Equality and Manna',
+                'emic-person': lang === 'ko' ? 'H3. ① Emic-Person' : 'H3. ① Emic-Person',
+                'emic-space': lang === 'ko' ? 'H3. ② Emic-Space' : 'H3. ② Emic-Space',
+                'etic-person': lang === 'ko' ? 'H3. ③ Etic-Person' : 'H3. ③ Etic-Person',
+                'etic-space': lang === 'ko' ? 'H3. ④ Etic-Space' : 'H3. ④ Etic-Space',
+                'n1-plan': lang === 'ko' ? '나의 N-1 계획' : 'My N-1 Plan',
+                'exit1': lang === 'ko' ? 'Exit 1: 깨달은 점' : 'Exit 1: What I Learned',
+                'exit2': lang === 'ko' ? 'Exit 2: 도전이 되는 구절' : 'Exit 2: Most Challenging'
+            };
+
+            Object.entries(questions).forEach(([id, label]) => {
+                const value = document.getElementById(id)?.value || '';
+                if (value.trim()) {
+                    content += `${label}\n${'-'.repeat(40)}\n${value}\n\n`;
+                }
+            });
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Lesson11_Responses_' + new Date().toISOString().slice(0,10) + '.txt';
+            link.click();
+        }
+    </script>
+</body>
+</html>
